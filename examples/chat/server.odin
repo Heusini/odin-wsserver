@@ -1,6 +1,6 @@
 package chat
 
-import ws "../.."
+import ws "../../"
 import "core:fmt"
 import "core:mem"
 import "core:os"
