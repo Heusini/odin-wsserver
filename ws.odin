@@ -161,7 +161,8 @@ listen :: proc(server: ^Server) -> int {
 	host := strings.clone_to_cstring(server.host)
 	defer delete(host)
 
-	ctx := Server_Context {
+	ctx := new(Server_Context)
+	ctx^ = Server_Context {
 		user_ctx = server.ctx,
 		lib_ctx = {events = server.evs},
 	}
@@ -171,7 +172,7 @@ listen :: proc(server: ^Server) -> int {
 		thread_loop = server.thread_loop ? 1 : 0,
 		port = server.port,
 		host = host,
-		ctx = &ctx,
+		ctx = ctx,
 		evs = C_Events{onopen = proc "c" (client: Client_Connection) {
 				context = runtime.default_context()
 
